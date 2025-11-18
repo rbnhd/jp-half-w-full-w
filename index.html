@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convert Japanese text between half-width and full-width characters easily. Free online tool for Katakana, Hiragana, and alphanumeric character conversion.">
+    <title>Japanese Character Width Converter | Half-Width ⇄ Full-Width</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Japanese Character Width Converter</h1>
+            <p class="subtitle">Convert between half-width (半角) and full-width (全角) characters</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <label for="inputText">Input Text</label>
+                <textarea
+                    id="inputText"
+                    placeholder="Paste or type your text here (supports Katakana, Hiragana, alphanumeric, and symbols)&#10;&#10;Example: ｶﾀｶﾅ カタカナ ABC ＡＢＣ 123 １２３"
+                    rows="8"
+                ></textarea>
+                <div class="char-count">
+                    <span id="charCount">0 characters</span>
+                </div>
+            </section>
+
+            <section class="output-section">
+                <div class="output-box">
+                    <div class="output-header">
+                        <label for="halfWidthOutput">Half-Width (半角)</label>
+                        <button class="copy-btn" id="copyHalfWidth" title="Copy to clipboard">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2z"/>
+                                <path d="M2 6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H6a3 3 0 0 1-3-3V6H2z"/>
+                            </svg>
+                            Copy
+                        </button>
+                    </div>
+                    <textarea
+                        id="halfWidthOutput"
+                        readonly
+                        placeholder="Half-width output will appear here"
+                        rows="8"
+                    ></textarea>
+                </div>
+
+                <div class="output-box">
+                    <div class="output-header">
+                        <label for="fullWidthOutput">Full-Width (全角)</label>
+                        <button class="copy-btn" id="copyFullWidth" title="Copy to clipboard">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M4 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V2z"/>
+                                <path d="M2 6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1H6a3 3 0 0 1-3-3V6H2z"/>
+                            </svg>
+                            Copy
+                        </button>
+                    </div>
+                    <textarea
+                        id="fullWidthOutput"
+                        readonly
+                        placeholder="Full-width output will appear here"
+                        rows="8"
+                    ></textarea>
+                </div>
+            </section>
+
+            <section class="info-section">
+                <div class="info-card">
+                    <h3>About This Tool</h3>
+                    <p>This tool helps you convert Japanese text between half-width (半角) and full-width (全角) characters.
+                    It supports Katakana, alphanumeric characters, symbols, and spaces.</p>
+
+                    <h4>What's the difference?</h4>
+                    <ul>
+                        <li><strong>Half-width (半角):</strong> Narrow characters (ｱｲｳ, ABC, 123) - commonly used in forms and databases</li>
+                        <li><strong>Full-width (全角):</strong> Wide characters (アイウ, ＡＢＣ, １２３) - standard for Japanese text</li>
+                    </ul>
+
+                    <h4>Common Use Cases</h4>
+                    <ul>
+                        <li>Formatting names for official Japanese documents</li>
+                        <li>Preparing data for Japanese database systems</li>
+                        <li>Ensuring consistency in Japanese text input</li>
+                        <li>Converting legacy data formats</li>
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Made with ❤️ for Japanese learners and users | <a href="https://github.com/rbnhd/jp-half-w-full-w" target="_blank" rel="noopener">View on GitHub</a></p>
+        </footer>
+    </div>
+
+    <div id="notification" class="notification">Copied!</div>
+
+    <script src="converter.js"></script>
+</body>
+</html>
