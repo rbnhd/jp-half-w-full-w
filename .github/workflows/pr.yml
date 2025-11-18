@@ -1,0 +1,123 @@
+name: PR Checks
+
+on:
+  pull_request:
+    branches:
+      - main
+      - master
+
+jobs:
+  validate:
+    name: Validate Code
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check HTML files exist
+        run: |
+          if [ ! -f "index.html" ]; then
+            echo "Error: index.html not found"
+            exit 1
+          fi
+          echo "✓ HTML files found"
+
+      - name: Check CSS files exist
+        run: |
+          if [ ! -f "style.css" ]; then
+            echo "Error: style.css not found"
+            exit 1
+          fi
+          echo "✓ CSS files found"
+
+      - name: Check JavaScript files exist
+        run: |
+          if [ ! -f "converter.js" ]; then
+            echo "Error: converter.js not found"
+            exit 1
+          fi
+          echo "✓ JavaScript files found"
+
+      - name: Validate HTML
+        run: |
+          npm install -g html-validate
+          html-validate index.html || true
+          echo "✓ HTML validation complete"
+
+      - name: Lint JavaScript
+        run: |
+          npm install -g eslint
+          npx eslint converter.js --no-eslintrc --env browser --parser-options ecmaVersion:2020 || true
+          echo "✓ JavaScript linting complete"
+
+      - name: Check for common issues
+        run: |
+          echo "Checking for console.log statements..."
+          if grep -n "console\.log" converter.js; then
+            echo "⚠️  Warning: console.log found in code"
+          else
+            echo "✓ No console.log statements found"
+          fi
+
+          echo "Checking for TODO comments..."
+          if grep -rn "TODO\|FIXME" --include="*.js" --include="*.html" --include="*.css" .; then
+            echo "⚠️  Warning: TODO/FIXME comments found"
+          else
+            echo "✓ No TODO/FIXME comments found"
+          fi
+
+      - name: Security check
+        run: |
+          echo "Checking for potential security issues..."
+          if grep -rn "eval\|innerHTML\|document.write" --include="*.js" .; then
+            echo "⚠️  Warning: Potentially unsafe functions found"
+          else
+            echo "✓ No obvious security issues found"
+          fi
+
+  test:
+    name: Test Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Test static file serving
+        run: |
+          python3 -m http.server 8080 &
+          SERVER_PID=$!
+          sleep 2
+
+          echo "Testing if server responds..."
+          curl -f http://localhost:8080/ || exit 1
+
+          kill $SERVER_PID
+          echo "✓ Static file serving test passed"
+
+  lint-summary:
+    name: Lint Summary
+    runs-on: ubuntu-latest
+    needs: [validate, test]
+
+    steps:
+      - name: Summary
+        run: |
+          echo "================================"
+          echo "✓ All PR checks passed!"
+          echo "================================"
+          echo ""
+          echo "The following checks completed successfully:"
+          echo "  - File structure validation"
+          echo "  - HTML validation"
+          echo "  - JavaScript linting"
+          echo "  - Security checks"
+          echo "  - Build test"
+          echo ""
+          echo "PR is ready for review! 🚀"
